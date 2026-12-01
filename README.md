@@ -8,7 +8,7 @@ Davis Rens, SuperMatics Inc., [ORCID 0000-0001-5839-5197](https://orcid.org/0000
 | Preprint | [10.5281/zenodo.24433375](https://doi.org/10.5281/zenodo.24433375) |
 | Replay supplement | [10.5281/zenodo.24433377](https://doi.org/10.5281/zenodo.24433377) |
 | Version | 1.0.0, 21 November 2026 |
-| Manuscript | [`paper/main.pdf`](paper/main.pdf), 31 pages |
+| Manuscript | [`paper/main.pdf`](paper/main.pdf), 32 pages |
 
 This repository is the tagged release tree of that preprint. It holds the reviewed manuscript
 source, the released PDF and the complete replay supplement, pinned byte for byte through
@@ -58,7 +58,7 @@ static polaronic shift is `U_ph = g^2/omega`, with `g` the on-site electron-phon
    `2` and `5`, that is for `U_ph/J <= 0.1004`, `0.1043` and `0.1125`. At the next coupling in the
    bisection the method returns no floor. The loss is not the static term: at `omega = J` the
    static part contributes `0.0271` and the displaced-oscillator part `0.0447` to the cost `c`,
-   the latter being the piece that grows with the coupling. `replay/probe_xover.py` reproduces the
+   the displaced-oscillator part being the piece that grows with the coupling. `replay/probe_xover.py` reproduces the
    boundary and `replay/probe_static.py` reproduces the decomposition.
 
 ## What the paper does not claim

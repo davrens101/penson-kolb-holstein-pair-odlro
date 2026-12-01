@@ -16,7 +16,7 @@
 - Build command: `D:/dev/tools/tectonic/tectonic.exe -X compile paper/main.tex --keep-logs --outdir _readable` (zero undefined references, zero overfull warnings; copied to tracked `paper/main.pdf`).
 - Page count before: 28 pages.
 - Page count after: 31 pages.
-- Final PDF (`paper/main.pdf`) SHA-256: `d0ae5c65a7a3ba31fca5236e7f55e252a712667a785167af2ebb798940e95c5b`.
+- Final PDF (`paper/main.pdf`) SHA-256: `5d67ec24098a68f8c9892a901e2a0a9d536f5c25888f213ec7108362af951649`.
 
 ## Verbatim check
 Command:
