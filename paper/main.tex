@@ -9,6 +9,9 @@
 \setlength{\emergencystretch}{1.5em}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{placeins}
 \newcommand{\e}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
 \newcommand{\dd}{\mathrm{d}}
@@ -43,7 +46,8 @@
 
 \title{Positive-temperature pair long-range order in the three-dimensional
 $\pi$-flux Penson-Kolb-Hubbard-Holstein model with unbounded phonons}
-\author{Davis Rens\\SuperMatics Inc.\\ORCID 0000-0001-5839-5197}
+% AFFILIATION: confirm with Davis at submission
+\author{Davis Rens\\SuperMatics Inc.\\ORCID 0000-0001-5839-5197\\\texttt{davisrens@gmail.com}}
 \date{November 21, 2026}
 
 \begin{document}
@@ -78,6 +82,47 @@ the oscillator cutoff taken to infinity first at fixed lattice size and then the
 lattice size to infinity. No critical temperature, no phase transition, and no
 material is claimed.
 \end{abstract}
+\section*{Overview}
+\addcontentsline{toc}{section}{Overview}
+
+This paper asks whether constructive, positive-temperature lower bounds on onsite pair off-diagonal long-range order (ODLRO) in the three-dimensional Penson--Kolb--Hubbard model~\cite{rens2026pkodlro} survive when every lattice site also couples to an unbounded quantum harmonic oscillator (a local Holstein phonon of frequency $\omega>0$ and coupling $g\in\R$). The answer is yes: pair hopping $J>0$ remains the sole ordering mechanism, and the full proof chain passes to the untruncated oscillator Fock space at every real $g$ and $\omega>0$, provided the odd-sublattice particle-hole transformation is paired with the odd-sublattice phonon parity $(-1)^{b_x^\dagger b_x}$ and the oscillator cutoff $\fN\to\infty$ is taken at fixed lattice size $L$ before $L\to\infty$. Quantitatively, the phonons shift the local attraction by $U_{\mathrm{ph}}=g^2/\omega$ (allowing weak bare repulsion $U\ge -J/2-U_{\mathrm{ph}}$ at zero hopping) while introducing a static term $+4U_{\mathrm{ph}}(1-r)$ and a displaced-oscillator fluctuation term in the double-commutator sum rule that eventually close the bare-pair floor around $U_{\mathrm{ph}}/J\approx 0.10$--$0.11$ at $U=\kappa=0, T_0=0.06J$.
+
+Table~\ref{tab:glance} summarizes the structural theorems, certified regimes, proved obstructions, and remaining open problems. Figures~\ref{fig:mechanism} and~\ref{fig:results} illustrate the reflection-positivity mechanism, proof pipeline, all fifteen certified parameter points, and the coupling-boundary cost breakdown.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Result & Main finding & Status & Source \\
+\midrule
+Odd-sublattice phonon parity \& RP (Thm~\ref{thm:rp}, Cor.~\ref{cor:ir}) & Combining fermionic $U_1$ with odd-sublattice phonon parity $\prod_{x\in\Lambda_{\mathrm{odd}}}(-1)^{b_x^\dagger b_x}$ preserves graded RP, Gaussian domination, and the $g$-independent IR bound for all $g\in\R,\omega>0$. & Proved & Sec.~\ref{sec:rp} \\
+Unbounded-oscillator bridge (Thm~\ref{thm:bridge}) & Trace-norm convergence as $\fN\to\infty$ at fixed even $L$ lifts RP, Gaussian domination, and the IR bound to the untruncated Fock space. & Proved & Sec.~\ref{sec:bridge} \\
+Bond-phonon obstruction (Prop.~\ref{prop:bond}) & A single oscillator shared across a reflection plane breaks RP ($\lambda_{\min}=-3.944$ on 2 sites), whereas symmetric on-site modulation $f(q_x)f(q_y)$ retains RP. & Proved & Sec.~\ref{sec:rp}, App.~\ref{app:checks} \\
+Sum rule \& finite-$T$ closure (Thms~\ref{thm:sumrule}, \ref{thm:cert}) & Polaron completion, double-commutator sum rule, partial Lang--Firsov dimer trial, and split-frequency entropy yield explicit $m_0^2(T)\ge m_{0,\mathrm{lo}}^2>0$ for $0<T\le T_0$. & Proved & Secs.~\ref{sec:sumrule}--\ref{sec:main} \\
+Fifteen certified parameter points (Table~\ref{tab:rows}) & Outward-rounded 50-digit interval certification over $300\times 16$ rectangles gives $m_{\mathrm{ODLRO}}^2 \in [2.79\times 10^{-4},\,2.51\times 10^{-2}]$ across $\omega/J\in[0.01,50]$, $U<0$ shifted, $U>0$, and $\pi$-flux $|\kappa|/J\le 0.50$. & Certified & Table~\ref{tab:rows}, App.~\ref{app:checks} \\
+Zero-flux hopping ($\kappa\ne 0$) \& strong coupling ($U_{\mathrm{ph}}\gtrsim 0.11J$) & Zero-flux plaquettes break odd-sector RP ($\lambda_{\min}=-0.439$); the bare-pair sum rule loses positivity past $U_{\mathrm{ph}}/J\approx 0.1004, 0.1043, 0.1125$ at $\omega/J=1,2,5$ ($U=\kappa=0,T_0=0.06J$). & Open & Sec.~\ref{sec:scope}, App.~\ref{app:checks} \\
+\bottomrule
+\end{tabular}
+\caption{Results at a glance: structural theorems, certified floors, proved obstructions, and open regimes for the 3D Penson--Kolb--Hubbard--Holstein model.}
+\label{tab:glance}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pk_holstein_mechanism.pdf}
+\caption{Structural mechanism and proof architecture. \textbf{A:} Bipartite reflection positivity across plane $P$ requires pairing the odd-sublattice fermionic particle-hole map with the odd-sublattice phonon parity $U^{\mathrm{ph}}_{\mathrm{odd}}: q_y\mapsto -q_y$ so that $q_y(n_y-1)$ stays invariant; omitting it, reflecting oscillators antisymmetrically, breaking $\pi$-flux, or sharing a single bond oscillator across $P$ drives the reflection Gram matrix negative (Appendix~\ref{app:checks}). \textbf{B:} Three-stage pipeline from the $\fN\to\infty$ trace-norm bridge to 50-digit interval certification. Source: \texttt{paper/main.tex}, Sections~\ref{sec:rp}--\ref{sec:main} and Appendix~\ref{app:checks}; generator \texttt{paper/figures/make\_figures.py}.}
+\label{fig:mechanism}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pk_holstein_results.pdf}
+\caption{Quantitative results and coupling-boundary breakdown. \textbf{A:} Certified lower bounds $m_{\mathrm{ODLRO}}^2 = \frac{1}{2}m_0^2$ (open circles) and $m_0^2$ (filled circles) with threshold temperature $T_0/J$ across all 15 parameter points of Table~\ref{tab:rows}. \textbf{B:} Decomposition of the sum-rule cost $c(r,e,\beta_0)$ at the coupling boundary for $U=0,\kappa=0,\alpha=\frac{1}{2},T_0=0.06J$, showing that displaced-oscillator fluctuations $\mathcal{B}_{\mathrm{ph}}$ dominate the static shift $U_{\mathrm{ph}}(1-r)/(3J)$ and temperature cost $I_W/(9\beta_0^2 J^2)$. Certified lower bounds, not experimental measurements or critical temperatures. Source: Table~\ref{tab:rows} and stored replay outputs \texttt{replay/probe\_xover.txt}, \texttt{replay/probe\_static.txt}; generator \texttt{paper/figures/make\_figures.py}.}
+\label{fig:results}
+\end{figure}
+\FloatBarrier
 
 \tableofcontents
 
@@ -341,19 +386,7 @@ c_{\mathrm{loc}}:=\frac{g^{2}}{\omega}+\frac{|U|}{2}.
 \end{equation}
 \end{lemma}
 
-\begin{proof}
-The first identity is the completion of the square in the oscillator variable:
-$\omega b^{\dagger}b+g q(n-1)=\omega\tilde b^{\dagger}\tilde b-\frac{g^{2}}{2\omega}(n-1)^{2}$
-with $(n-1)^{2}=P_{\mathcal{P}_{x}}=\id-P_{\mathcal{V}_{x}}$. Hence
-$H_{\ph}+H_{\text{el-ph}}=\omega\sum_{x}\tilde b_{x}^{\dagger}\tilde b_{x}+\frac{U_{\mathrm{ph}}}{2}\sum_{x}(P_{\mathcal{V}_{x}}-\id)$,
-and adding $H_{U}=\frac{U}{2}\sum_{x}(P_{\mathcal{V}_{x}}-\id)$ gives \eqref{eq:polaron}.
-
-For the inequality, write $\omega b^{\dagger}b=\frac{\omega}{2}b^{\dagger}b+\frac{\omega}{2}b^{\dagger}b$
-and complete the square in the second half,
-$\frac{\omega}{2}b^{\dagger}b+g q(n-1)=\frac{\omega}{2}\big(b^{\dagger}+\frac{\sqrt2 g}{\omega}(n-1)\big)\big(b+\frac{\sqrt2 g}{\omega}(n-1)\big)-\frac{g^{2}}{\omega}(n-1)^{2}$,
-which is a positive square minus a bounded term; together with
-$\frac{U}{2}(P_{\mathcal{V}_{x}}-\id)\ge-\frac{|U|}{2}\id$ this gives \eqref{eq:lower}.
-\end{proof}
+\noindent\textit{Proof sketch.} Completing the square in $q_x$ yields \eqref{eq:polaron}; splitting $\omega b^\dagger b$ into halves and completing the square in one half yields \eqref{eq:lower}. Full proof in Appendix~\ref{app:proofs}.
 
 The operator $\tilde b_{x}$ is the annihilation operator of the displaced oscillator,
 and $\tilde b_{x}^{\dagger}\tilde b_{x}$ counts displaced (polaronic) excitations. The
@@ -594,29 +627,7 @@ $\theta_{\ph}(q_{x})=q_{\theta(x)}$. Then:
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}
-By \eqref{eq:invariant} the electron-phonon and oscillator parts are invariant under $\mathcal{U}$, and
-the local interaction is invariant because it depends on $(n_{x}-1)^{2}$. The
-transformed on-site term on $\Lamb_{-}$ is
-$\sum_{x\in\Lamb_{-}}\big[\frac{U}{2}(P_{\mathcal{V}_{x}}-\id)+\omega b_{x}^{\dagger}b_{x}+g q_{x}(n_{x}-1)\big]$,
-which is (the on-site part of) $\mathcal{A}(h)$; no oscillator operator connects
-$\Lamb_{-}$ to $\Lamb_{+}$, because the parity \eqref{eq:parity} is a product of on-site operators.
-On a cross-plane bond $\langle x,\theta(x)\rangle$, the pair interaction becomes
-\begin{equation}
-\frac{J}{4}\Big[\Gam^{(1)}_{x}-\Gam^{(1)}_{\theta(x)}\Big]^{2}-\frac{J}{4}\Big[\Gam^{(2)}_{x}-\Gam^{(2)}_{\theta(x)}\Big]^{2}
-=-\frac{J}{2}\sum_{a=1}^{2}\Gam^{(a)}_{x}\vartheta\big(\Gam^{(a)}_{x}\big),
-\end{equation}
-using $(\Gam^{(a)})^{2}=P_{\mathcal{P}}$ and $\vartheta_{\maj}(\Gam^{(1)})=\Gam^{(1)}$,
-$\vartheta_{\maj}(\Gam^{(2)})=-\Gam^{(2)}$, which follow from \eqref{eq:gammamap}; the cross-plane
-hopping terms have the form displayed by the same computation as in
-\cite{koma2022}. This proves \eqref{eq:decomp}. Since the pair
-operators are even and the oscillator algebra is graded even, the decomposition is of
-Jaffe-Pedrocchi type, and the reflection-positivity statement of \cite{jaffe2015b} gives
-\eqref{eq:rp}. Gaussian domination \eqref{eq:gd} follows from \eqref{eq:rp} by the
-Lie-Trotter-Duhamel argument of \cite{dyson1978} applied to each of the three families of coordinate
-planes; the phonon coordinates do not enter the source term, so the Duhamel expansion is
-the same as in the purely electronic model.
-\end{proof}
+\noindent\textit{Proof sketch.} Invariance of $H_{\ph}+H_{\text{el-ph}}+H_U$ under $\mathcal{U}$ isolates all cross-plane terms in the Majorana pair and $\pi$-flux hopping bilinears, giving \eqref{eq:decomp}, graded reflection positivity \eqref{eq:rp}, and Gaussian domination \eqref{eq:gd} via Lie--Trotter--Duhamel. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}[What is and is not used about the phonons]\label{rem:rpreally}
 Nothing in Theorem \ref{thm:rp} assumes that $g$ is small, that $\omega$ is large, or
@@ -649,18 +660,7 @@ $\mathbf p\in\Lambstar\setminus\{\mathbf Q\}$ and $a\in\{1,2\}$,
 \end{equation}
 \end{corollary}
 
-\begin{proof}
-Because the source field $h_{m}(x)$ couples only to the purely fermionic pair
-operators $\Gam^{(1)}_{x}+\Gam^{(1)}_{x+e_{m}}$, the second derivative of
-$\ln Z^{(\Lamb)}_{\beta}(\varepsilon f)$ at $\varepsilon=0$ is a Duhamel correlation of
-pair fields and is non-positive by \eqref{eq:gd}. Taking a staggered source
-$\tilde f_{m}(x)=(-1)^{x_{1}+x_{2}+x_{3}}f_{m}(x)$ with
-$f_{m}(x)=|\Lamb|^{-1/2}(1-\e^{-\ii k_{m}})\e^{\ii k\cdot x}$ at $k=\mathbf p+\mathbf Q$
-and using $E_{\mathbf p+\mathbf Q}=3(1+u_{\mathbf p})$ gives \eqref{eq:ir}. The same bound for
-$a=2$ follows from the local pair-phase rotation $\e^{\ii\frac{\pi}{4}n_{x}}$, which
-commutes with $n_{x}-1$, $q_{x}$ and $b_{x}^{\dagger}b_{x}$ and therefore leaves the
-whole Hamiltonian, including the oscillator terms, invariant.
-\end{proof}
+\noindent\textit{Proof sketch.} Differentiating $\ln Z_\beta^{(\Lambda)}(\varepsilon f)$ twice at $\varepsilon=0$ for a staggered source $f$ that couples only to $\Gamma^{(1)}$ gives \eqref{eq:ir} for $a=1$, and the pair-phase rotation $\e^{\ii\frac{\pi}{4}n_x}$ gives $a=2$. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}\label{rem:no-phonon-correction}
 There is no phonon correction to the constant in \eqref{eq:ir}, for a structural reason: the
@@ -700,38 +700,7 @@ $h\in\R^{3|\Lamb|}$. Then as $\fN\to\infty$:
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}
-Write $H^{(\Lamb)}_{\PKH}(h)=H_{\mathrm{loc}}+W(h)$ with
-$H_{\mathrm{loc}}=\sum_{x}h_{x}$ the sum of the commuting single-site operators of
-Lemma \ref{lem:polaron} and $W(h)$ purely electronic, bounded with norm
-$\|W(h)\|\le M_{\Lamb}(h)$ independent of $\fN$, and commuting with $\Pi_{\fN}$. By
-\eqref{eq:lower} each compressed local operator obeys
-$h^{(\fN)}_{x}\ge\frac{\omega}{2}\Pi_{\fN,x}b_{x}^{\dagger}b_{x}\Pi_{\fN,x}-c_{\mathrm{loc}}\Pi_{\fN,x}$
-with $c_{\mathrm{loc}}$ of \eqref{eq:lower} independent of $\fN$, so the compressed local
-semigroup satisfies the cutoff-uniform Schatten bound
-\begin{equation}
-\Tr\Big(\e^{-\beta H^{(\fN)}_{\mathrm{loc}}}\Big)\le\Big[\frac{4\e^{\beta c_{\mathrm{loc}}}}{1-\e^{-\beta\omega/2}}\Big]^{|\Lamb|}=:Z_{\mathrm{loc},*}(\beta)<\infty .
-\label{eq:schatten}
-\end{equation}
-Since $h^{(\fN)}_{x}\to h_{x}$ in the strong resolvent sense and \eqref{eq:lower} holds uniformly,
-$\|\e^{-sH^{(\fN)}_{\mathrm{loc}}}-\e^{-sH_{\mathrm{loc}}}\|_{1}\to0$ for every $s>0$. A
-Dyson-Duhamel expansion of $\e^{-\beta H^{(\fN)}}$ in the bounded perturbation
-$W_{\fN}=\Pi_{\fN}W(h)\Pi_{\fN}$ about the local generator then has its $k$-th
-integrand dominated in trace norm, uniformly in $\fN$, by
-$Z_{\mathrm{loc},*}(\beta)\|W(h)\|^{k}$, and each integrand converges in trace norm at
-every interior point of the $k$-simplex; dominated convergence in the trace class gives
-\eqref{eq:tracenorm}. For the moments in part 2, factor the semigroup at $\beta/2$ and note that
-$(b_{x}^{\dagger}b_{x}+\id)^{m}$ times the compressed semigroup stays bounded in
-operator norm uniformly in $\fN$ by \eqref{eq:lower}, while it converges strongly; then
-Gr\"umm's theorem gives trace-norm convergence after multiplication by the
-trace-class $\e^{-\frac{\beta}{2}H}$, and the correlators \eqref{eq:duhamel} follow by a further
-application of the same factorization. Part 3 follows by taking $\fN\to\infty$ in
-\eqref{eq:rp} and \eqref{eq:gd} at fixed $L$; the left sides converge by part 2, and the closedness of
-the cone of reflection-positive functionals, together with the positivity of the
-expectations in \eqref{eq:rp}, is preserved. The limit in this last step is legitimate because
-the matrix elements in \eqref{eq:rp} involve finitely many oscillator modes at any fixed
-fermion number sector.
-\end{proof}
+\noindent\textit{Proof sketch.} Uniform lower bound \eqref{eq:lower} yields a cutoff-uniform Schatten bound on $\e^{-\beta H_{\mathrm{loc}}^{(\fN)}}$; a Dyson--Duhamel expansion in the bounded electronic part $W(h)$ converges in trace norm as $\fN\to\infty$, carrying over all expectations and inequalities \eqref{eq:rp}--\eqref{eq:ir}. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}[Order of limits]\label{rem:order}
 Theorem \ref{thm:bridge} is the only place where $\fN$ appears, and it is applied before
@@ -773,18 +742,7 @@ $(n_{x}-1)(n_{y}-1)$. Then:
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}
-Part 1 is the observation preceding \eqref{eq:parity}. For part 2, $q_{e}$ acts on the Fock space of
-one oscillator and is not a positive operator; compressed to $\fN\ge2$ it has eigenvalues
-$\pm\lambda_{k}$ with $\lambda_{k}\ne0$ (at $\fN=2$ the value $\pm1/\sqrt2$), while its
-commuting with the fermionic algebra means no fermionic square can repair the sign of
-$q_{e}\,C\vartheta(C)$ in the negative eigensector. Part 3: under $\mathcal{U}$ and
-$\vartheta$ the cross-plane part of \eqref{eq:modmod} is
-$-\frac{J}{2}\sum_{\langle x,\theta(x)\rangle}\sum_{a}D_{x,a}\vartheta(D_{x,a})$ with
-$D_{x,a}=f(\pm q_{x})\Gam^{(a)}_{x}$, since $f(q_{x})f(q_{\theta(x)})$ is reflection
-symmetric and the two signs arising from $\vartheta$ are those of $\Gam^{(a)}$. This is a
-negative square, and the internal bonds lie inside $\mathcal{A}$.
-\end{proof}
+\noindent\textit{Proof sketch.} Antisymmetric $\theta_{\mathrm{ph}}(q_e)=-q_e$ immediately violates bosonic positivity, while symmetric $\theta_{\mathrm{ph}}(q_e)=+q_e$ leaves $q_e$ commuting with the fermions and negative on part of its spectrum; by contrast, $f(q_x)f(q_{\theta(x)})$ is reflection symmetric. Full proof in Appendix~\ref{app:proofs}.
 
 Appendix \ref{app:checks} records an explicit finite matrix for part 2: on a two-site
 cluster with an oscillator at each site truncated to six levels, at $\beta=1.5$, $J=0.2$,
@@ -851,18 +809,7 @@ bound on $\mathcal{E}_{1}$ in Section \ref{sec:finiteT}, and the same normalizat
 enters the sum rule \eqref{eq:sumrule}. The local interaction $H_{U}$ contributes nothing.
 \end{lemma}
 
-\begin{proof}
-Start with the elementary identities \eqref{eq:dc1} and \eqref{eq:dc2}. Since
-$[n_{x}-1,\Delta_{x}^{\dagger}]=2\Delta_{x}^{\dagger}$,
-$[n_{x}-1,\Delta_{x}]=-2\Delta_{x}$ and $[\Gam^{(1)}_{x},\Gam^{(2)}_{x}]=2\ii(n_{x}-1)$,
-the pair interaction contributes $12J\mathcal{E}_{1}(\beta)+12J\mathcal{E}_{\mathrm{diag}}(\beta)u_{\mathbf p}$
-to the double commutator of \eqref{eq:dc4}, with the two coefficients defined there. The oscillator operators
-commute with all Majoranas and $[n_{y}-1,\Gam^{(a)}_{x}]=0$ for $y\ne x$, so the only
-non-vanishing contribution of the phonon terms to the double commutator is the on-site
-one, and summing the Fourier factors $\e^{-\ii\mathbf p\cdot x}\e^{+\ii\mathbf p\cdot x}=1$
-gives the oscillator identity \eqref{eq:dc3}. Combining this with the pair and hopping
-contributions gives \eqref{eq:dc4}.
-\end{proof}
+\noindent\textit{Proof sketch.} Only on-site operators fail to commute with $\Gamma^{(a)}_x$, so the phonon and oscillator double commutator collapses to the local electron-phonon energy \eqref{eq:dc3} with no momentum dependence. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}[The two phonon contributions]\label{rem:twophonon}
 Equation \eqref{eq:dc3} says that the oscillator part of the double commutator is proportional to
@@ -956,21 +903,7 @@ Hence the phonon part of \eqref{eq:dc4} is bounded by $4\mathcal{B}_{\ph}(\beta)
 \end{equation}
 \end{lemma}
 
-\begin{proof}
-Insert $q_{x}=\tilde q_{x}-\frac{g}{\omega}(n_{x}-1)$ and use $(n_{x}-1)^{2}=P_{\mathcal{P}_{x}}$
-with $\langle P_{\mathcal{P}_{x}}\rangle=1-\langle P_{\mathcal{V}_{x}}\rangle$ to get
-\eqref{eq:split}. For the Cauchy-Schwarz bound \eqref{eq:cs}, expand
-$0\le\big(\tilde b_{x}+\alpha\frac{g}{\sqrt2\omega}(n_{x}-1)\big)^{\dagger}\big(\tilde b_{x}+\alpha\frac{g}{\sqrt2\omega}(n_{x}-1)\big)$
-for $\alpha>0$, use $(n_{x}-1)^{2}=P_{\mathcal{P}_{x}}$, take the thermal expectation and
-optimize in $\alpha$. For \eqref{eq:comm}, use the equation of motion in the displaced frame,
-$[H,\tilde b_{x}^{\dagger}]=\omega\tilde b_{x}^{\dagger}+\frac{g}{\sqrt2\omega}K_{x}$,
-and the cyclicity of the trace at finite $L$ to eliminate the time derivative; the
-remainder is bounded by the operator Cauchy-Schwarz inequality applied to
-$\tilde b_{x}^{\dagger}(n_{x}-1)$. Equation \eqref{eq:q2} follows from
-$\langle\tilde q_{x}^{2}+\tilde p_{x}^{2}\rangle_{\beta}=2\bar\nu(\beta)+1$ and the same
-Cauchy-Schwarz step. The final display is the definition of $\mathcal{B}_{\ph}$, which
-takes the smaller of the two bounds.
-\end{proof}
+\noindent\textit{Proof sketch.} Substituting $q_x=\tilde q_x-\frac{g}{\omega}(n_x-1)$ gives \eqref{eq:split}; Cauchy--Schwarz in the displaced frame yields \eqref{eq:cs}, and the displaced equation of motion $[H,\tilde b_x^\dagger]=\omega\tilde b_x^\dagger+\frac{g}{\sqrt{2}\omega}K_x$ yields \eqref{eq:comm}. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}[Where the static term comes from]\label{rem:static}
 The first term of \eqref{eq:split} is the whole story in the adiabatic limit: with the
@@ -1020,42 +953,7 @@ J_{\mathrm{sq}}(\alpha):=\int_{[-\pi,\pi]^{3}}\frac{\dd^{3}p}{(2\pi)^{3}}\frac{\
 \end{equation}
 \end{theorem}
 
-\begin{proof}
-Let $\mathfrak g_{\mathbf p}:=\langle\hat\Gam^{(1)}_{\mathbf p}\hat\Gam^{(1)}_{-\mathbf p}\rangle_{\beta}$
-and $\mathfrak b_{\mathbf p}$ its Duhamel counterpart. The Falk-Bruch inequality gives
-$\mathfrak g_{\mathbf p}\ge\mathfrak b_{\mathbf p}\ge0$ and
-$\mathfrak g_{\mathbf p}^{2}\le\mathfrak b_{\mathbf p}^{2}+\frac{\beta}{4}\mathfrak b_{\mathbf p}\mathfrak c_{\mathbf p}$,
-where $\mathfrak c_{\mathbf p}:=\frac12\sum_{a}c^{(a)}_{\mathbf p}$. With the infrared
-bound \eqref{eq:ir}, $\mathfrak b_{\mathbf p}\le(3\beta J(1+u_{\mathbf p}))^{-1}$, so
-\begin{equation}
-\big(1+u_{\mathbf p}\big)\mathfrak g_{\mathbf p}^{2}\le\frac{1}{12J}\,\mathfrak c_{\mathbf p}
-+\frac{1}{9\beta^{2}J^{2}\big(1+u_{\mathbf p}\big)}
-\qquad(\mathbf p\ne\mathbf Q).
-\label{eq:fb}
-\end{equation}
-Summing $\alpha(1-r)+\mathcal{E}_{1}$ over the Brillouin zone and isolating the
-$\mathbf Q$ component, where $u_{\mathbf Q}=-1$, gives
-\begin{equation}
-\alpha\big(1-r\big)+\mathcal{E}_{1}\le\frac{1+\alpha}{|\Lamb|}\mathfrak g_{\mathbf Q}
-+\frac{1}{|\Lamb|}\sum_{\mathbf p\ne\mathbf Q}\big(\alpha-u_{\mathbf p}\big)_{+}\mathfrak g_{\mathbf p},
-\end{equation}
-and the Cauchy-Schwarz inequality with weights $\big(\alpha-u_{\mathbf p}\big)_{+}/\sqrt{1+u_{\mathbf p}}$
-and $\sqrt{1+u_{\mathbf p}}$ bounds the second term by
-$\sqrt{J_{\mathrm{sq}}(\alpha)}$ times the square root of
-$\frac{1}{12J}\frac{1}{|\Lamb|}\sum_{\mathbf p}\mathfrak c_{\mathbf p}+I_{W}/(9\beta^{2}J^{2})$,
-where we used that $\frac{1}{|\Lamb|}\sum_{\mathbf p}(1+u_{\mathbf p})^{-1}\to I_{W}$ by the
-symmetry $u_{\mathbf p+\mathbf Q}=-u_{\mathbf p}$. It remains to evaluate the momentum
-average of \eqref{eq:dc4}. The term $12J\mathcal{E}_{1}$ does not depend on $\mathbf p$ and
-survives the average, and the diagonal term $12J\mathcal{E}_{\mathrm{diag}}u_{\mathbf p}$
-averages to zero because $\sum_{\mathbf p}u_{\mathbf p}=0$. The hopping double commutator
-averages, exactly as in the kinetic-only identity of \cite{rens2026pkodlro}, to $-2$ times
-the $\pi$-flux hopping energy density of the same lattice, so after division by $12J$ it
-contributes at most $e_{\hop}(r)/(6J)$ because
-$\langle H_{\hop,\pi}\rangle/|\Lamb|\ge-e_{\hop}(r)$. The oscillator term is at most
-$4\mathcal{B}_{\ph}$ by \eqref{eq:Bph}, which is $\mathcal{B}_{\ph}/(3J)$ after division by
-$12J$. The average is therefore at most $\mathcal{E}_{1}+c(r,\beta)$ with $c$ of
-\eqref{eq:cdef}, and \eqref{eq:sumrule} follows.
-\end{proof}
+\noindent\textit{Proof sketch.} Combining the Falk--Bruch inequality with the infrared bound \eqref{eq:ir}, weighting over the Brillouin zone by $(\alpha-u_{\mathbf p})_+$, and taking the momentum average of \eqref{eq:dc4} yields \eqref{eq:sumrule}. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}[Sign and role of each term]\label{rem:sumrule-parts}
 Three features are worth separating. The term $\alpha(1-r)$ is the pair gain: a site that
@@ -1127,31 +1025,7 @@ F_{\mathrm{up}}(\beta_0):=\min_{\lambda,h}F_{\mathrm{dimer}}(\beta_0;h,\lambda)
 \end{equation}
 \end{lemma}
 
-\begin{proof}
-Take the trial state
-$\rho^{(\lambda,h)}_{\mathrm{trial}}=U_{\mathrm{LF}}(\lambda)\big(\bigotimes_{d}\rho^{\mathrm{el}}_{\mathrm{dimer},d}(h)\otimes\bigotimes_{x}|0_{x}\rangle\langle 0_{x}|\big)U_{\mathrm{LF}}(\lambda)^{\dagger}$,
-where $d$ runs over $|\Lamb|/2$ disjoint nearest-neighbour dimers along the first axis,
-$\rho^{\mathrm{el}}_{\mathrm{dimer},d}(h)$ is the four-state trial state on the pair
-subspace $\mathcal{P}_{x}\otimes\mathcal{P}_{y}$ used in \cite{rens2026pkodlro}, and
-$|0_{x}\rangle$ is the oscillator vacuum. Because $\rho^{\mathrm{el}}_{\mathrm{dimer},d}$ is
-supported where $n_{x}-1=\pm1$, the displaced vacuum is a tensor product of Glauber
-coherent states with finite displacement $\alpha_{x}=-\lambda g\tau_{x}/(\sqrt2\omega)$,
-so the trial state is in the domain of $H$ and the Gibbs variational principle applies.
-The expectation of $H_{\pair}$ is the dimer pair hopping screened by the overlap
-$g_{\eff}(\lambda)/J$ of \eqref{eq:geff}, the expectation of $H_{\hop,\pi}$ vanishes on the pair
-subspace, and $H_{\ph}+H_{\text{el-ph}}+H_{U}$ contributes
-$-\frac{U_{\eff}}{2}+\frac{(1-\lambda)^{2}g^{2}}{2\omega}$ per site by \eqref{eq:polaron} and the
-definition of the trial state. The entropy is that of the electronic dimers, since the
-oscillator factor is pure: with $b=\beta_0g_{\eff}(\lambda)$ the dimer factor is the Gibbs
-state of a four-level system, whose mean energy is $-\partial_{b}\ln Z_{4}$ and whose
-entropy is $S_{4}=\ln Z_{4}-b\,\partial_{b}\ln Z_{4}$, so the entropy per site is
-$s_{\mathrm{trial}}=S_{4}/2\in[0,\ln2]$. Evaluating the electronic dimer expectation in
-the pair subspace at $\beta_0$, as in \cite{rens2026pkodlro}, then gives
-$e_{\mathrm{trial}}-s_{\mathrm{trial}}/\beta_0=-\frac{U_{\eff}}{2}+F_{\mathrm{dimer}}(\beta_0;h,\lambda)$
-with the closed form \eqref{eq:Fdimer}. Because the trial state does not depend on $\beta$, the
-Gibbs inequality gives \eqref{eq:gibbstrial} at every $\beta>0$. Finally
-$U_{\eff}$ enters only through the constants, which gives the bound \eqref{eq:Fup}.
-\end{proof}
+\noindent\textit{Proof sketch.} Evaluating the energy and entropy of the partially Lang--Firsov dressed dimer trial state $\rho^{(\lambda,h)}_{\mathrm{trial}}$ produces the closed-form upper bound $F_{\mathrm{dimer}}(\beta_0;h,\lambda)$ and \eqref{eq:Fup}. Full proof in Appendix~\ref{app:proofs}.
 
 The Franck-Condon factor of \eqref{eq:geff} is the only place where the variational state feels the
 oscillator frequency, and the term $\frac{(1-\lambda)^{2}g^{2}}{2\omega}$ is the price of
@@ -1185,18 +1059,7 @@ $\mathcal{E}_{1}(\beta)$ from \eqref{eq:E1} and $\bar\nu(\beta)$ from \eqref{eq:
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}
-Part 1 is \eqref{eq:polaron} together with the definitions of $\mathcal{E}_{1}$ and $r$; the
-oscillator energy is split as $\omega\bar\nu=(1-\varepsilon)\omega\bar\nu+\varepsilon\omega\bar\nu$
-without approximation. Part 2 uses subadditivity of the von Neumann entropy with respect
-to the fermion and displaced-oscillator factors, so that
-$S(\rho_{\beta})\le S(\rho^{\mathrm{el}}_{\beta})+\sum_{x}S(\tilde\rho^{\ph}_{\beta,x})$;
-the electronic factor is bounded by $\frac{1}{|\Lamb|}S\le\ln2+H_{2}(r)$, which is the
-vacancy-conditioned entropy bound of \cite{rens2026pkodlro}, and the single
-oscillator factor by the exact maximum of the entropy at fixed energy
-$(1-\varepsilon)\omega$, which is $\ln\big(1-\e^{-\beta_0(1-\varepsilon)\omega}\big)^{-1}$
-at the reference temperature; since $\beta\ge\beta_0$ the bound with $\beta_0$ dominates.
-\end{proof}
+\noindent\textit{Proof sketch.} Splitting $\omega\bar\nu=(1-\varepsilon)\omega\bar\nu+\varepsilon\omega\bar\nu$ and bounding the von Neumann entropy via subadditivity between fermions and displaced oscillators yields \eqref{eq:entropy}. Full proof in Appendix~\ref{app:proofs}.
 
 The role of the split is to make the two sides compatible: the entropy is charged at the
 smaller frequency $(1-\varepsilon)\omega$, while the energy is measured with the full
@@ -1363,28 +1226,7 @@ m_{0}^{2}(T)\ge m_{0,\mathrm{lo}}^{2}>0,\qquad\text{hence}\qquad m^{2}_{\ODLRO}(
 in the thermodynamic limit taken as in \eqref{eq:order}.
 \end{theorem}
 
-\begin{proof}
-By Theorem \ref{thm:bridge} the reflection positivity, Gaussian domination and infrared
-bound hold on the untruncated oscillator space at every even $L$; by Corollary
-\ref{cor:ir} the infrared bound is \eqref{eq:ir}. Lemma \ref{lem:on-site} and Lemma \ref{lem:ph}
-give the double commutator with its phonon parts, and Theorem \ref{thm:sumrule} gives
-\eqref{eq:sumrule} at fixed $L$. Lemma \ref{lem:var} and Lemma \ref{lem:split} give the three
-finite-temperature constraints \eqref{eq:energy}, \eqref{eq:numax} and the star and
-vacancy bounds \eqref{eq:star} and \eqref{eq:rmax}, so the pair
-$(r,\mathcal{E}_{1})$ lies in $\mathcal{D}(\beta_0)$ for all $\beta\ge\beta_0$. At a
-fixed point of $\mathcal{D}(\beta_0)$ the correction $c$ of \eqref{eq:cdef} is no larger at
-$\beta$ than at $\beta_0$: $\mathcal{B}_{\ph}$ of \eqref{eq:Bph} increases with
-$\bar\nu$, and $\bar\nu(\beta)$ is bounded by the $\beta$-independent $\bar\nu_{\max}$
-of \eqref{eq:numax}, while $I_{W}/(9\beta^{2}J^{2})$ decreases in $\beta$. The right-hand
-side of \eqref{eq:sumrule} decreases with $c$, so at $\beta\ge\beta_0$ it is at least its
-value at $\beta_0$ at the same point of $\mathcal{D}(\beta_0)$, and hence at least the
-infimum of the right-hand side at $\beta_0$ over the larger set $\mathcal{D}(\beta_0)$,
-which is what the interval enclosure \eqref{eq:final} computes. Positivity of that infimum gives the bound \eqref{eq:conclusion} at fixed $L$,
-uniformly in $L$ because all the constants in \eqref{eq:sumrule} and in the
-finite-temperature constraints are independent of $L$. Taking
-$L\to\infty$ along even $L$ gives the stated $\liminf$. Finally \eqref{eq:factor2} converts the bound
-on $m_{0}^{2}$ into the bound on $m^{2}_{\ODLRO}$.
-\end{proof}
+\noindent\textit{Proof sketch.} Theorem~\ref{thm:bridge} and Corollary~\ref{cor:ir} supply the untruncated infrared bound, Theorem~\ref{thm:sumrule} yields the sum rule, and enclosing every temperature-dependent term on $\mathcal{D}(\beta_0)$ at $\beta_0$ proves \eqref{eq:conclusion} uniformly in even $L\to\infty$. Full proof in Appendix~\ref{app:proofs}.
 
 \begin{remark}[Reading the theorem]\label{rem:reading}
 The theorem is a statement of the form: if the explicit function \eqref{eq:final} is positive at a
@@ -1758,6 +1600,245 @@ is removed by exact subtraction against \eqref{eq:watson}, using
 $(\alpha-u)^{2}=(1+\alpha)^{2}-(1+u)\big(2(1+\alpha)-(1+u)\big)$ and the identity that
 relates the removed part to $I_{W}$. The Watson integral itself is handled through the
 closed form \eqref{eq:watson} with interval arithmetic on the gamma functions.
+\section{Proofs}\label{app:proofs}
+
+This appendix collects the complete, verbatim proofs of the lemmas, propositions, corollaries, and theorems stated in the main text.
+
+\subsection*{Proof of Lemma~\ref{lem:polaron} (Polaron identity)}
+\begin{proof}
+The first identity is the completion of the square in the oscillator variable:
+$\omega b^{\dagger}b+g q(n-1)=\omega\tilde b^{\dagger}\tilde b-\frac{g^{2}}{2\omega}(n-1)^{2}$
+with $(n-1)^{2}=P_{\mathcal{P}_{x}}=\id-P_{\mathcal{V}_{x}}$. Hence
+$H_{\ph}+H_{\text{el-ph}}=\omega\sum_{x}\tilde b_{x}^{\dagger}\tilde b_{x}+\frac{U_{\mathrm{ph}}}{2}\sum_{x}(P_{\mathcal{V}_{x}}-\id)$,
+and adding $H_{U}=\frac{U}{2}\sum_{x}(P_{\mathcal{V}_{x}}-\id)$ gives \eqref{eq:polaron}.
+
+For the inequality, write $\omega b^{\dagger}b=\frac{\omega}{2}b^{\dagger}b+\frac{\omega}{2}b^{\dagger}b$
+and complete the square in the second half,
+$\frac{\omega}{2}b^{\dagger}b+g q(n-1)=\frac{\omega}{2}\big(b^{\dagger}+\frac{\sqrt2 g}{\omega}(n-1)\big)\big(b+\frac{\sqrt2 g}{\omega}(n-1)\big)-\frac{g^{2}}{\omega}(n-1)^{2}$,
+which is a positive square minus a bounded term; together with
+$\frac{U}{2}(P_{\mathcal{V}_{x}}-\id)\ge-\frac{|U|}{2}\id$ this gives \eqref{eq:lower}.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:rp} (Reflection positivity and Gaussian domination)}
+\begin{proof}
+By \eqref{eq:invariant} the electron-phonon and oscillator parts are invariant under $\mathcal{U}$, and
+the local interaction is invariant because it depends on $(n_{x}-1)^{2}$. The
+transformed on-site term on $\Lamb_{-}$ is
+$\sum_{x\in\Lamb_{-}}\big[\frac{U}{2}(P_{\mathcal{V}_{x}}-\id)+\omega b_{x}^{\dagger}b_{x}+g q_{x}(n_{x}-1)\big]$,
+which is (the on-site part of) $\mathcal{A}(h)$; no oscillator operator connects
+$\Lamb_{-}$ to $\Lamb_{+}$, because the parity \eqref{eq:parity} is a product of on-site operators.
+On a cross-plane bond $\langle x,\theta(x)\rangle$, the pair interaction becomes
+\begin{equation}
+\frac{J}{4}\Big[\Gam^{(1)}_{x}-\Gam^{(1)}_{\theta(x)}\Big]^{2}-\frac{J}{4}\Big[\Gam^{(2)}_{x}-\Gam^{(2)}_{\theta(x)}\Big]^{2}
+=-\frac{J}{2}\sum_{a=1}^{2}\Gam^{(a)}_{x}\vartheta\big(\Gam^{(a)}_{x}\big),
+\end{equation}
+using $(\Gam^{(a)})^{2}=P_{\mathcal{P}}$ and $\vartheta_{\maj}(\Gam^{(1)})=\Gam^{(1)}$,
+$\vartheta_{\maj}(\Gam^{(2)})=-\Gam^{(2)}$, which follow from \eqref{eq:gammamap}; the cross-plane
+hopping terms have the form displayed by the same computation as in
+\cite{koma2022}. This proves \eqref{eq:decomp}. Since the pair
+operators are even and the oscillator algebra is graded even, the decomposition is of
+Jaffe-Pedrocchi type, and the reflection-positivity statement of \cite{jaffe2015b} gives
+\eqref{eq:rp}. Gaussian domination \eqref{eq:gd} follows from \eqref{eq:rp} by the
+Lie-Trotter-Duhamel argument of \cite{dyson1978} applied to each of the three families of coordinate
+planes; the phonon coordinates do not enter the source term, so the Duhamel expansion is
+the same as in the purely electronic model.
+\end{proof}
+
+\subsection*{Proof of Corollary~\ref{cor:ir} (Infrared bound with phonons)}
+\begin{proof}
+Because the source field $h_{m}(x)$ couples only to the purely fermionic pair
+operators $\Gam^{(1)}_{x}+\Gam^{(1)}_{x+e_{m}}$, the second derivative of
+$\ln Z^{(\Lamb)}_{\beta}(\varepsilon f)$ at $\varepsilon=0$ is a Duhamel correlation of
+pair fields and is non-positive by \eqref{eq:gd}. Taking a staggered source
+$\tilde f_{m}(x)=(-1)^{x_{1}+x_{2}+x_{3}}f_{m}(x)$ with
+$f_{m}(x)=|\Lamb|^{-1/2}(1-\e^{-\ii k_{m}})\e^{\ii k\cdot x}$ at $k=\mathbf p+\mathbf Q$
+and using $E_{\mathbf p+\mathbf Q}=3(1+u_{\mathbf p})$ gives \eqref{eq:ir}. The same bound for
+$a=2$ follows from the local pair-phase rotation $\e^{\ii\frac{\pi}{4}n_{x}}$, which
+commutes with $n_{x}-1$, $q_{x}$ and $b_{x}^{\dagger}b_{x}$ and therefore leaves the
+whole Hamiltonian, including the oscillator terms, invariant.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:bridge} (Bridge to unbounded oscillators)}
+\begin{proof}
+Write $H^{(\Lamb)}_{\PKH}(h)=H_{\mathrm{loc}}+W(h)$ with
+$H_{\mathrm{loc}}=\sum_{x}h_{x}$ the sum of the commuting single-site operators of
+Lemma \ref{lem:polaron} and $W(h)$ purely electronic, bounded with norm
+$\|W(h)\|\le M_{\Lamb}(h)$ independent of $\fN$, and commuting with $\Pi_{\fN}$. By
+\eqref{eq:lower} each compressed local operator obeys
+$h^{(\fN)}_{x}\ge\frac{\omega}{2}\Pi_{\fN,x}b_{x}^{\dagger}b_{x}\Pi_{\fN,x}-c_{\mathrm{loc}}\Pi_{\fN,x}$
+with $c_{\mathrm{loc}}$ of \eqref{eq:lower} independent of $\fN$, so the compressed local
+semigroup satisfies the cutoff-uniform Schatten bound
+\begin{equation}
+\Tr\Big(\e^{-\beta H^{(\fN)}_{\mathrm{loc}}}\Big)\le\Big[\frac{4\e^{\beta c_{\mathrm{loc}}}}{1-\e^{-\beta\omega/2}}\Big]^{|\Lamb|}=:Z_{\mathrm{loc},*}(\beta)<\infty .
+\label{eq:schatten}
+\end{equation}
+Since $h^{(\fN)}_{x}\to h_{x}$ in the strong resolvent sense and \eqref{eq:lower} holds uniformly,
+$\|\e^{-sH^{(\fN)}_{\mathrm{loc}}}-\e^{-sH_{\mathrm{loc}}}\|_{1}\to0$ for every $s>0$. A
+Dyson-Duhamel expansion of $\e^{-\beta H^{(\fN)}}$ in the bounded perturbation
+$W_{\fN}=\Pi_{\fN}W(h)\Pi_{\fN}$ about the local generator then has its $k$-th
+integrand dominated in trace norm, uniformly in $\fN$, by
+$Z_{\mathrm{loc},*}(\beta)\|W(h)\|^{k}$, and each integrand converges in trace norm at
+every interior point of the $k$-simplex; dominated convergence in the trace class gives
+\eqref{eq:tracenorm}. For the moments in part 2, factor the semigroup at $\beta/2$ and note that
+$(b_{x}^{\dagger}b_{x}+\id)^{m}$ times the compressed semigroup stays bounded in
+operator norm uniformly in $\fN$ by \eqref{eq:lower}, while it converges strongly; then
+Gr\"umm's theorem gives trace-norm convergence after multiplication by the
+trace-class $\e^{-\frac{\beta}{2}H}$, and the correlators \eqref{eq:duhamel} follow by a further
+application of the same factorization. Part 3 follows by taking $\fN\to\infty$ in
+\eqref{eq:rp} and \eqref{eq:gd} at fixed $L$; the left sides converge by part 2, and the closedness of
+the cone of reflection-positive functionals, together with the positivity of the
+expectations in \eqref{eq:rp}, is preserved. The limit in this last step is legitimate because
+the matrix elements in \eqref{eq:rp} involve finitely many oscillator modes at any fixed
+fermion number sector.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:bond} (Bond-coupled phonons)}
+\begin{proof}
+Part 1 is the observation preceding \eqref{eq:parity}. For part 2, $q_{e}$ acts on the Fock space of
+one oscillator and is not a positive operator; compressed to $\fN\ge2$ it has eigenvalues
+$\pm\lambda_{k}$ with $\lambda_{k}\ne0$ (at $\fN=2$ the value $\pm1/\sqrt2$), while its
+commuting with the fermionic algebra means no fermionic square can repair the sign of
+$q_{e}\,C\vartheta(C)$ in the negative eigensector. Part 3: under $\mathcal{U}$ and
+$\vartheta$ the cross-plane part of \eqref{eq:modmod} is
+$-\frac{J}{2}\sum_{\langle x,\theta(x)\rangle}\sum_{a}D_{x,a}\vartheta(D_{x,a})$ with
+$D_{x,a}=f(\pm q_{x})\Gam^{(a)}_{x}$, since $f(q_{x})f(q_{\theta(x)})$ is reflection
+symmetric and the two signs arising from $\vartheta$ are those of $\Gam^{(a)}$. This is a
+negative square, and the internal bonds lie inside $\mathcal{A}$.
+\end{proof}
+
+\subsection*{Proof of Lemma~\ref{lem:on-site} (On-site Holstein double commutator)}
+\begin{proof}
+Start with the elementary identities \eqref{eq:dc1} and \eqref{eq:dc2}. Since
+$[n_{x}-1,\Delta_{x}^{\dagger}]=2\Delta_{x}^{\dagger}$,
+$[n_{x}-1,\Delta_{x}]=-2\Delta_{x}$ and $[\Gam^{(1)}_{x},\Gam^{(2)}_{x}]=2\ii(n_{x}-1)$,
+the pair interaction contributes $12J\mathcal{E}_{1}(\beta)+12J\mathcal{E}_{\mathrm{diag}}(\beta)u_{\mathbf p}$
+to the double commutator of \eqref{eq:dc4}, with the two coefficients defined there. The oscillator operators
+commute with all Majoranas and $[n_{y}-1,\Gam^{(a)}_{x}]=0$ for $y\ne x$, so the only
+non-vanishing contribution of the phonon terms to the double commutator is the on-site
+one, and summing the Fourier factors $\e^{-\ii\mathbf p\cdot x}\e^{+\ii\mathbf p\cdot x}=1$
+gives the oscillator identity \eqref{eq:dc3}. Combining this with the pair and hopping
+contributions gives \eqref{eq:dc4}.
+\end{proof}
+
+\subsection*{Proof of Lemma~\ref{lem:ph} (Displaced-oscillator bounds)}
+\begin{proof}
+Insert $q_{x}=\tilde q_{x}-\frac{g}{\omega}(n_{x}-1)$ and use $(n_{x}-1)^{2}=P_{\mathcal{P}_{x}}$
+with $\langle P_{\mathcal{P}_{x}}\rangle=1-\langle P_{\mathcal{V}_{x}}\rangle$ to get
+\eqref{eq:split}. For the Cauchy-Schwarz bound \eqref{eq:cs}, expand
+$0\le\big(\tilde b_{x}+\alpha\frac{g}{\sqrt2\omega}(n_{x}-1)\big)^{\dagger}\big(\tilde b_{x}+\alpha\frac{g}{\sqrt2\omega}(n_{x}-1)\big)$
+for $\alpha>0$, use $(n_{x}-1)^{2}=P_{\mathcal{P}_{x}}$, take the thermal expectation and
+optimize in $\alpha$. For \eqref{eq:comm}, use the equation of motion in the displaced frame,
+$[H,\tilde b_{x}^{\dagger}]=\omega\tilde b_{x}^{\dagger}+\frac{g}{\sqrt2\omega}K_{x}$,
+and the cyclicity of the trace at finite $L$ to eliminate the time derivative; the
+remainder is bounded by the operator Cauchy-Schwarz inequality applied to
+$\tilde b_{x}^{\dagger}(n_{x}-1)$. Equation \eqref{eq:q2} follows from
+$\langle\tilde q_{x}^{2}+\tilde p_{x}^{2}\rangle_{\beta}=2\bar\nu(\beta)+1$ and the same
+Cauchy-Schwarz step. The final display is the definition of $\mathcal{B}_{\ph}$, which
+takes the smaller of the two bounds.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:sumrule} (Sum rule with phonons)}
+\begin{proof}
+Let $\mathfrak g_{\mathbf p}:=\langle\hat\Gam^{(1)}_{\mathbf p}\hat\Gam^{(1)}_{-\mathbf p}\rangle_{\beta}$
+and $\mathfrak b_{\mathbf p}$ its Duhamel counterpart. The Falk-Bruch inequality gives
+$\mathfrak g_{\mathbf p}\ge\mathfrak b_{\mathbf p}\ge0$ and
+$\mathfrak g_{\mathbf p}^{2}\le\mathfrak b_{\mathbf p}^{2}+\frac{\beta}{4}\mathfrak b_{\mathbf p}\mathfrak c_{\mathbf p}$,
+where $\mathfrak c_{\mathbf p}:=\frac12\sum_{a}c^{(a)}_{\mathbf p}$. With the infrared
+bound \eqref{eq:ir}, $\mathfrak b_{\mathbf p}\le(3\beta J(1+u_{\mathbf p}))^{-1}$, so
+\begin{equation}
+\big(1+u_{\mathbf p}\big)\mathfrak g_{\mathbf p}^{2}\le\frac{1}{12J}\,\mathfrak c_{\mathbf p}
++\frac{1}{9\beta^{2}J^{2}\big(1+u_{\mathbf p}\big)}
+\qquad(\mathbf p\ne\mathbf Q).
+\label{eq:fb}
+\end{equation}
+Summing $\alpha(1-r)+\mathcal{E}_{1}$ over the Brillouin zone and isolating the
+$\mathbf Q$ component, where $u_{\mathbf Q}=-1$, gives
+\begin{equation}
+\alpha\big(1-r\big)+\mathcal{E}_{1}\le\frac{1+\alpha}{|\Lamb|}\mathfrak g_{\mathbf Q}
++\frac{1}{|\Lamb|}\sum_{\mathbf p\ne\mathbf Q}\big(\alpha-u_{\mathbf p}\big)_{+}\mathfrak g_{\mathbf p},
+\end{equation}
+and the Cauchy-Schwarz inequality with weights $\big(\alpha-u_{\mathbf p}\big)_{+}/\sqrt{1+u_{\mathbf p}}$
+and $\sqrt{1+u_{\mathbf p}}$ bounds the second term by
+$\sqrt{J_{\mathrm{sq}}(\alpha)}$ times the square root of
+$\frac{1}{12J}\frac{1}{|\Lamb|}\sum_{\mathbf p}\mathfrak c_{\mathbf p}+I_{W}/(9\beta^{2}J^{2})$,
+where we used that $\frac{1}{|\Lamb|}\sum_{\mathbf p}(1+u_{\mathbf p})^{-1}\to I_{W}$ by the
+symmetry $u_{\mathbf p+\mathbf Q}=-u_{\mathbf p}$. It remains to evaluate the momentum
+average of \eqref{eq:dc4}. The term $12J\mathcal{E}_{1}$ does not depend on $\mathbf p$ and
+survives the average, and the diagonal term $12J\mathcal{E}_{\mathrm{diag}}u_{\mathbf p}$
+averages to zero because $\sum_{\mathbf p}u_{\mathbf p}=0$. The hopping double commutator
+averages, exactly as in the kinetic-only identity of \cite{rens2026pkodlro}, to $-2$ times
+the $\pi$-flux hopping energy density of the same lattice, so after division by $12J$ it
+contributes at most $e_{\hop}(r)/(6J)$ because
+$\langle H_{\hop,\pi}\rangle/|\Lamb|\ge-e_{\hop}(r)$. The oscillator term is at most
+$4\mathcal{B}_{\ph}$ by \eqref{eq:Bph}, which is $\mathcal{B}_{\ph}/(3J)$ after division by
+$12J$. The average is therefore at most $\mathcal{E}_{1}+c(r,\beta)$ with $c$ of
+\eqref{eq:cdef}, and \eqref{eq:sumrule} follows.
+\end{proof}
+
+\subsection*{Proof of Lemma~\ref{lem:var} (Gibbs variational bound)}
+\begin{proof}
+Take the trial state
+$\rho^{(\lambda,h)}_{\mathrm{trial}}=U_{\mathrm{LF}}(\lambda)\big(\bigotimes_{d}\rho^{\mathrm{el}}_{\mathrm{dimer},d}(h)\otimes\bigotimes_{x}|0_{x}\rangle\langle 0_{x}|\big)U_{\mathrm{LF}}(\lambda)^{\dagger}$,
+where $d$ runs over $|\Lamb|/2$ disjoint nearest-neighbour dimers along the first axis,
+$\rho^{\mathrm{el}}_{\mathrm{dimer},d}(h)$ is the four-state trial state on the pair
+subspace $\mathcal{P}_{x}\otimes\mathcal{P}_{y}$ used in \cite{rens2026pkodlro}, and
+$|0_{x}\rangle$ is the oscillator vacuum. Because $\rho^{\mathrm{el}}_{\mathrm{dimer},d}$ is
+supported where $n_{x}-1=\pm1$, the displaced vacuum is a tensor product of Glauber
+coherent states with finite displacement $\alpha_{x}=-\lambda g\tau_{x}/(\sqrt2\omega)$,
+so the trial state is in the domain of $H$ and the Gibbs variational principle applies.
+The expectation of $H_{\pair}$ is the dimer pair hopping screened by the overlap
+$g_{\eff}(\lambda)/J$ of \eqref{eq:geff}, the expectation of $H_{\hop,\pi}$ vanishes on the pair
+subspace, and $H_{\ph}+H_{\text{el-ph}}+H_{U}$ contributes
+$-\frac{U_{\eff}}{2}+\frac{(1-\lambda)^{2}g^{2}}{2\omega}$ per site by \eqref{eq:polaron} and the
+definition of the trial state. The entropy is that of the electronic dimers, since the
+oscillator factor is pure: with $b=\beta_0g_{\eff}(\lambda)$ the dimer factor is the Gibbs
+state of a four-level system, whose mean energy is $-\partial_{b}\ln Z_{4}$ and whose
+entropy is $S_{4}=\ln Z_{4}-b\,\partial_{b}\ln Z_{4}$, so the entropy per site is
+$s_{\mathrm{trial}}=S_{4}/2\in[0,\ln2]$. Evaluating the electronic dimer expectation in
+the pair subspace at $\beta_0$, as in \cite{rens2026pkodlro}, then gives
+$e_{\mathrm{trial}}-s_{\mathrm{trial}}/\beta_0=-\frac{U_{\eff}}{2}+F_{\mathrm{dimer}}(\beta_0;h,\lambda)$
+with the closed form \eqref{eq:Fdimer}. Because the trial state does not depend on $\beta$, the
+Gibbs inequality gives \eqref{eq:gibbstrial} at every $\beta>0$. Finally
+$U_{\eff}$ enters only through the constants, which gives the bound \eqref{eq:Fup}.
+\end{proof}
+
+\subsection*{Proof of Lemma~\ref{lem:split} (Energy decomposition and entropy at split frequency)}
+\begin{proof}
+Part 1 is \eqref{eq:polaron} together with the definitions of $\mathcal{E}_{1}$ and $r$; the
+oscillator energy is split as $\omega\bar\nu=(1-\varepsilon)\omega\bar\nu+\varepsilon\omega\bar\nu$
+without approximation. Part 2 uses subadditivity of the von Neumann entropy with respect
+to the fermion and displaced-oscillator factors, so that
+$S(\rho_{\beta})\le S(\rho^{\mathrm{el}}_{\beta})+\sum_{x}S(\tilde\rho^{\ph}_{\beta,x})$;
+the electronic factor is bounded by $\frac{1}{|\Lamb|}S\le\ln2+H_{2}(r)$, which is the
+vacancy-conditioned entropy bound of \cite{rens2026pkodlro}, and the single
+oscillator factor by the exact maximum of the entropy at fixed energy
+$(1-\varepsilon)\omega$, which is $\ln\big(1-\e^{-\beta_0(1-\varepsilon)\omega}\big)^{-1}$
+at the reference temperature; since $\beta\ge\beta_0$ the bound with $\beta_0$ dominates.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:cert} (Bounds on the pair order parameter at $T\le T_0$)}
+\begin{proof}
+By Theorem \ref{thm:bridge} the reflection positivity, Gaussian domination and infrared
+bound hold on the untruncated oscillator space at every even $L$; by Corollary
+\ref{cor:ir} the infrared bound is \eqref{eq:ir}. Lemma \ref{lem:on-site} and Lemma \ref{lem:ph}
+give the double commutator with its phonon parts, and Theorem \ref{thm:sumrule} gives
+\eqref{eq:sumrule} at fixed $L$. Lemma \ref{lem:var} and Lemma \ref{lem:split} give the three
+finite-temperature constraints \eqref{eq:energy}, \eqref{eq:numax} and the star and
+vacancy bounds \eqref{eq:star} and \eqref{eq:rmax}, so the pair
+$(r,\mathcal{E}_{1})$ lies in $\mathcal{D}(\beta_0)$ for all $\beta\ge\beta_0$. At a
+fixed point of $\mathcal{D}(\beta_0)$ the correction $c$ of \eqref{eq:cdef} is no larger at
+$\beta$ than at $\beta_0$: $\mathcal{B}_{\ph}$ of \eqref{eq:Bph} increases with
+$\bar\nu$, and $\bar\nu(\beta)$ is bounded by the $\beta$-independent $\bar\nu_{\max}$
+of \eqref{eq:numax}, while $I_{W}/(9\beta^{2}J^{2})$ decreases in $\beta$. The right-hand
+side of \eqref{eq:sumrule} decreases with $c$, so at $\beta\ge\beta_0$ it is at least its
+value at $\beta_0$ at the same point of $\mathcal{D}(\beta_0)$, and hence at least the
+infimum of the right-hand side at $\beta_0$ over the larger set $\mathcal{D}(\beta_0)$,
+which is what the interval enclosure \eqref{eq:final} computes. Positivity of that infimum gives the bound \eqref{eq:conclusion} at fixed $L$,
+uniformly in $L$ because all the constants in \eqref{eq:sumrule} and in the
+finite-temperature constraints are independent of $L$. Taking
+$L\to\infty$ along even $L$ gives the stated $\liminf$. Finally \eqref{eq:factor2} converts the bound
+on $m_{0}^{2}$ into the bound on $m^{2}_{\ODLRO}$.
+\end{proof}
 
 \sloppy
 \bibliographystyle{plain}

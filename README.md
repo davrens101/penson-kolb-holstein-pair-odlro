@@ -8,11 +8,25 @@ Davis Rens, SuperMatics Inc., [ORCID 0000-0001-5839-5197](https://orcid.org/0000
 | Preprint | [10.5281/zenodo.24433375](https://doi.org/10.5281/zenodo.24433375) |
 | Replay supplement | [10.5281/zenodo.24433377](https://doi.org/10.5281/zenodo.24433377) |
 | Version | 1.0.0, 21 November 2026 |
-| Manuscript | [`paper/main.pdf`](paper/main.pdf), 28 pages |
+| Manuscript | [`paper/main.pdf`](paper/main.pdf), 31 pages |
 
 This repository is the tagged release tree of that preprint. It holds the reviewed manuscript
 source, the released PDF and the complete replay supplement, pinned byte for byte through
 [`MANIFEST.sha256`](MANIFEST.sha256) and [`replay/SHA256SUMS`](replay/SHA256SUMS).
+
+## Summary
+
+This paper proves that constructive, positive-temperature lower bounds on onsite pair off-diagonal long-range order (ODLRO) in the three-dimensional Penson-Kolb-Hubbard model survive when every site couples to an unbounded on-site Holstein harmonic oscillator of frequency `omega > 0` and coupling `g`. Pair hopping `J > 0` remains the only ordering mechanism, and the reflection-positivity and infrared-bound chain passes to the untruncated oscillator Fock space once the odd-sublattice particle-hole map is paired with odd-sublattice phonon parity and the oscillator cutoff `N_ph` is sent to infinity at fixed even lattice size `L` before `L -> infinity`. Outward-rounded 50-digit interval arithmetic certifies positive pair-order floors across fifteen parameter points covering adiabatic to anti-adiabatic phonons, weak bare repulsion shifted by `U_ph = g^2/omega`, strong attraction, and `pi`-flux hopping `|kappa|/J <= 0.50`, while showing where bare-pair positivity closes (`U_ph/J` around `0.1004` to `0.1125` at `U = kappa = 0, T_0 = 0.06 J`). No critical temperature, no phase transition, and no material is claimed.
+
+![Certified order-parameter floors and coupling-boundary cost breakdown](paper/figures/pk_holstein_results.png)
+
+| Result | Main finding | Status | Source |
+| --- | --- | --- | --- |
+| Odd-sublattice phonon parity & RP | Pairing fermionic `U_1` with odd-sublattice phonon parity preserves graded RP, Gaussian domination, and `g`-independent IR bound for all real `g`, `omega > 0`. | Proved | `paper/main.tex`, Sec. 3 |
+| Unbounded-oscillator bridge | Trace-norm convergence as `N_ph -> infinity` at fixed even `L` lifts RP and the IR bound to the full oscillator Fock space. | Proved | `paper/main.tex`, Sec. 3.5 |
+| Bond-phonon obstruction | A single oscillator shared across a reflection plane breaks RP (`lambda_min = -3.944` on 2 sites); symmetric on-site modulation keeps RP. | Proved | `paper/main.tex`, Sec. 3, App. A |
+| Fifteen certified parameter points | 50-digit interval enclosures give `m_ODLRO^2` from `2.79e-4` to `2.51e-2` across `omega/J in [0.01, 50]`, `U < 0` shifted, `U > 0`, and `pi`-flux `|kappa|/J <= 0.50` for `0 < T <= T_0`. | Certified | `paper/main.tex`, Table 2 |
+| Zero-flux hopping & strong coupling | Zero-flux plaquettes break odd-sector RP (`lambda_min = -0.439`); bare-pair sum rule closes past `U_ph/J = 0.1004, 0.1043, 0.1125` (`omega/J = 1, 2, 5` at `U = kappa = 0, T_0 = 0.06 J`). | Open | `paper/main.tex`, Sec. 7, App. A |
 
 ## What the paper does
 
