@@ -13,15 +13,15 @@
 - `paper/figures/pk_holstein_results.pdf` (+ `.png`, 1358 px wide): Panel A plots certified lower bounds $m_{\mathrm{ODLRO}}^2$ and $m_0^2$ with $T_0/J$ across all 15 parameter points; Panel B decomposes the sum-rule cost $c(r,e,\beta_0)$ at the coupling boundary ($U=0,\kappa=0,\alpha=\frac12,T_0=0.06J$). Source: `paper/main.tex` Table 2 (`tab:rows`), `replay/probe_xover.txt`, `replay/probe_static.txt`; generator `paper/figures/make_figures.py`.
 
 ## Build, page counts, and PDF hash
-- Build command: `D:/dev/tools/tectonic/tectonic.exe -X compile paper/main.tex --keep-logs --outdir _readable` (zero undefined references, zero overfull warnings; copied to tracked `paper/main.pdf`).
+- Build command: `cd paper && SOURCE_DATE_EPOCH=1795132800 tectonic -X compile --keep-logs main.tex` (exit code 0, zero undefined references, zero overfull warnings, zero underfull boxes).
 - Page count before: 28 pages.
-- Page count after: 31 pages.
-- Final PDF (`paper/main.pdf`) SHA-256: `5d67ec24098a68f8c9892a901e2a0a9d536f5c25888f213ec7108362af951649`.
+- Page count after: 32 pages.
+- Final PDF (`paper/main.pdf`) SHA-256: `6db9ec08d65d130dfd906e170da75fac9d6af7c90336a25462acb553d0823966` (397040 bytes).
 
 ## Verbatim check
 Command:
 ```sh
-python -c "import subprocess, re, pathlib; old=subprocess.check_output(['git','show','HEAD:paper/main.tex'], text=True); new=pathlib.Path('paper/main.tex').read_text(); pat=re.compile(r'\\\\begin\\{(theorem|lemma|proposition|corollary|definition|remark|proof)\\}.*?\\\\end\\{\\1\\}', re.S); a=[re.sub(r'\\s+',' ',m.group(0)).strip() for m in pat.finditer(old)]; b=[re.sub(r'\\s+',' ',m.group(0)).strip() for m in pat.finditer(new)]; print('old:', len(a), 'new:', len(b), 'set-equal:', set(a)==set(b), 'multiset-equal:', sorted(a)==sorted(b))"
+python -c "import subprocess, re, pathlib; old=subprocess.check_output(['git','show','origin/main:paper/main.tex'], text=True); new=pathlib.Path('paper/main.tex').read_text(); pat=re.compile(r'\\\\begin\\{(theorem|lemma|proposition|corollary|definition|remark|proof)\\}.*?\\\\end\\{\\1\\}', re.S); a=[re.sub(r'\\s+',' ',m.group(0)).strip() for m in pat.finditer(old)]; b=[re.sub(r'\\s+',' ',m.group(0)).strip() for m in pat.finditer(new)]; print('old:', len(a), 'new:', len(b), 'set-equal:', set(a)==set(b), 'multiset-equal:', sorted(a)==sorted(b))"
 ```
 Output:
 ```text

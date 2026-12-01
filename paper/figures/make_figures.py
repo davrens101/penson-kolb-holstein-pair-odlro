@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate figures for penson-kolb-holstein-pair-odlro from stored manuscript
-table data (paper/main.tex Table 1) and stored replay outputs
+table data (paper/main.tex Table 2) and stored replay outputs
 (replay/probe_xover.txt, replay/probe_static.txt).
 """
 
@@ -237,7 +237,7 @@ def make_mechanism_schematic():
         0.94,
         0.22,
         "2. Double-commutator sum rule + Falk-Bruch (Lemma 4.1, Thm 4.5)",
-        r"On-site identity adds static $+4U_{\mathrm{ph}}(1-r)$ and fluctuation $B_{\mathrm{ph}}(\bar\nu, r)$ to cost $c$;"
+        r"On-site identity adds $\mathcal{B}_{\mathrm{ph}}/(3J)$ (static $U_{\mathrm{ph}}(1-r)$ + fluctuation) to cost $c$;"
         "\n"
         r"$m_0^2(T) \geq \frac{1}{1+\alpha}\left[\alpha(1-r) + E_1 - \sqrt{J_{\mathrm{sq}}(\alpha)(E_1 + c(r,\beta))}\right]$ as $L \rightarrow \infty$.",
         LIGHT_BG,
@@ -284,7 +284,7 @@ def make_mechanism_schematic():
 
 
 def make_results_figure():
-    # Data verbatim from paper/main.tex Table 1 (tab:rows)
+    # Data verbatim from paper/main.tex Table 2 (tab:rows)
     rows = [
         (1, "R1: $U=-0.50, \\omega=2, g=0.25$", "shifted", -0.46875, 0.065, 8.7232e-3),
         (2, "R2: $U=-0.52, \\omega=50, g=1.60$", "shifted", -0.4688, 0.050, 1.4148e-2),
@@ -370,7 +370,7 @@ def make_results_figure():
     x = np.arange(3)
     w = 0.48
     ax2.bar(x, static_c, width=w, color=BLUE, label=r"Static phonon $U_{\mathrm{ph}}(1-r)/(3J)$")
-    ax2.bar(x, fluct_c, width=w, bottom=static_c, color=ORANGE, label=r"Displaced-oscillator $B_{\mathrm{ph}}$ fluct.")
+    ax2.bar(x, fluct_c, width=w, bottom=static_c, color=ORANGE, label=r"Fluctuation piece in $\mathcal{B}_{\mathrm{ph}}/(3J)$")
     ax2.bar(x, temp_c, width=w, bottom=static_c + fluct_c, color=SLATE, label=r"Temperature $I_W/(9\beta_0^2 J^2)$")
 
     for i in range(3):

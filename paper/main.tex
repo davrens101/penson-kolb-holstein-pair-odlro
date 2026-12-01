@@ -87,6 +87,8 @@ material is claimed.
 
 This paper asks whether constructive, positive-temperature lower bounds on onsite pair off-diagonal long-range order (ODLRO) in the three-dimensional Penson--Kolb--Hubbard model~\cite{rens2026pkodlro} survive when every lattice site also couples to an unbounded quantum harmonic oscillator (a local Holstein phonon of frequency $\omega>0$ and coupling $g\in\R$). The answer is yes: pair hopping $J>0$ remains the sole ordering mechanism, and the full proof chain passes to the untruncated oscillator Fock space at every real $g$ and $\omega>0$, provided the odd-sublattice particle-hole transformation is paired with the odd-sublattice phonon parity $(-1)^{b_x^\dagger b_x}$ and the oscillator cutoff $\fN\to\infty$ is taken at fixed lattice size $L$ before $L\to\infty$. Quantitatively, the phonons shift the local attraction by $U_{\mathrm{ph}}=g^2/\omega$ (allowing weak bare repulsion $U\ge -J/2-U_{\mathrm{ph}}$ at zero hopping) while introducing a static term $+4U_{\mathrm{ph}}(1-r)$ and a displaced-oscillator fluctuation term in the double-commutator sum rule that eventually close the bare-pair floor around $U_{\mathrm{ph}}/J\approx 0.10$--$0.11$ at $U=\kappa=0, T_0=0.06J$.
 
+This result matters because it shows analytically that coupling electrons to unbounded bosonic lattice modes need not destroy constructive pair ODLRO; the reflection-positivity chain survives once odd-sublattice phonon parity is included and the oscillator cutoff is removed before the thermodynamic limit. At the same time, the theorem establishes only a positive lower bound on staggered onsite bare-pair correlations at explicit temperatures $0<T\le T_0$, not a critical temperature, a phase transition, or an upper bound on $T_c$, and makes no claim about any physical material or Coulomb-driven superconductivity. Polaron-dressed pair ODLRO, zero-flux single-electron hopping ($\kappa\ne 0$), and strong-coupling polaron or charge-density-wave regimes remain outside the scope of these proofs.
+
 Table~\ref{tab:glance} summarizes the structural theorems, certified regimes, proved obstructions, and remaining open problems. Figures~\ref{fig:mechanism} and~\ref{fig:results} illustrate the reflection-positivity mechanism, proof pipeline, all fifteen certified parameter points, and the coupling-boundary cost breakdown.
 
 \begin{table}[htbp]
@@ -119,7 +121,7 @@ Zero-flux hopping ($\kappa\ne 0$) \& strong coupling ($U_{\mathrm{ph}}\gtrsim 0.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/pk_holstein_results.pdf}
-\caption{Quantitative results and coupling-boundary breakdown. \textbf{A:} Certified lower bounds $m_{\mathrm{ODLRO}}^2 = \frac{1}{2}m_0^2$ (open circles) and $m_0^2$ (filled circles) with threshold temperature $T_0/J$ across all 15 parameter points of Table~\ref{tab:rows}. \textbf{B:} Decomposition of the sum-rule cost $c(r,e,\beta_0)$ at the coupling boundary for $U=0,\kappa=0,\alpha=\frac{1}{2},T_0=0.06J$, showing that displaced-oscillator fluctuations $\mathcal{B}_{\mathrm{ph}}$ dominate the static shift $U_{\mathrm{ph}}(1-r)/(3J)$ and temperature cost $I_W/(9\beta_0^2 J^2)$. Certified lower bounds, not experimental measurements or critical temperatures. Source: Table~\ref{tab:rows} and stored replay outputs \texttt{replay/probe\_xover.txt}, \texttt{replay/probe\_static.txt}; generator \texttt{paper/figures/make\_figures.py}.}
+\caption{Quantitative results and coupling-boundary breakdown. \textbf{A:} Certified lower bounds $m_{\mathrm{ODLRO}}^2 = \frac{1}{2}m_0^2$ (open circles) and $m_0^2$ (filled circles) with threshold temperature $T_0/J$ across all 15 parameter points of Table~\ref{tab:rows}. \textbf{B:} Decomposition of the sum-rule cost $c(r,e,\beta_0)$ at the coupling boundary for $U=0,\kappa=0,\alpha=\frac{1}{2},T_0=0.06J$, showing that the Cauchy--Schwarz fluctuation piece $\sqrt{2}|g|\sqrt{(1-r)\bar\nu}/(3J)$ inside $\mathcal{B}_{\mathrm{ph}}/(3J)$ (Eq.~\eqref{eq:Bph}) dominates the static shift $U_{\mathrm{ph}}(1-r)/(3J)$ and temperature cost $I_W/(9\beta_0^2 J^2)$. Certified lower bounds, not experimental measurements or critical temperatures. Source: Table~\ref{tab:rows} and stored replay outputs \texttt{replay/probe\_xover.txt}, \texttt{replay/probe\_static.txt}; generator \texttt{paper/figures/make\_figures.py}.}
 \label{fig:results}
 \end{figure}
 \FloatBarrier
@@ -225,9 +227,8 @@ bounds, and the sum rule. Section \ref{sec:finiteT} contains the variational and
 energy-entropy bounds and the certification scheme. Section \ref{sec:main} states the
 main theorem and the table. Section \ref{sec:scope} discusses regimes, the limits of
 the method, and lists what is not claimed. Section \ref{sec:supp} describes the
-accompanying scripts. The appendices record the numerical verification computations
-and the lattice integrals.
-
+accompanying scripts. The appendices record the numerical verification computations,
+the lattice integrals, and the full proofs moved from the main text.
 \section{Model, conventions, and order of limits}\label{sec:model}
 
 \subsection{Lattice, fields, and Hilbert space}

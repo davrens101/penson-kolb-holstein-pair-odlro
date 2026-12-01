@@ -88,7 +88,7 @@ arguments that carry the theorems.
 
 | Path | What it is |
 | --- | --- |
-| `paper/main.pdf` | The released manuscript, 28 pages. |
+| `paper/main.pdf` | The released manuscript, 32 pages. |
 | `paper/main.tex` | The LaTeX source that produces that PDF. |
 | `paper/refs.bib` | The bibliography. |
 | `BUILD.md` | How the PDF is built, with the compiler version, the fixed epoch and the observed log counts. |
@@ -105,10 +105,9 @@ arguments that carry the theorems.
 | `LICENSE` | Apache-2.0 for the code, CC-BY-4.0 for the manuscript, as stated in its first lines. |
 | `.github/workflows/ci.yml` | The two hosted jobs described below. |
 
-`paper/main.tex` differs from the admitted reviewed source in one place only, the data
-availability paragraph, which now carries the two archival identifiers of this release and the
-repository URL. Nothing else differs from the admitted reviewed source; the staging record
-compares the remainder line for line. `paper/refs.bib` is unchanged.
+The readable revision of `paper/main.tex` adds an Overview section, summary table, two figures
+(`paper/figures/`), and moves full proofs to Appendix C while keeping all mathematical statements
+and proofs verbatim (see [`CHANGES-READABLE.md`](CHANGES-READABLE.md)). `paper/refs.bib` is unchanged.
 `replay/` is unchanged, and its own `SHA256SUMS` still verifies.
 
 ## Reproduce
@@ -152,7 +151,7 @@ SOURCE_DATE_EPOCH=1795132800 tectonic -X compile --keep-logs main.tex
 ```
 
 Tectonic 0.17.0 with that fixed epoch reproduces the released PDF byte for byte (SHA-256
-`a651bdf1bf846b4db89c5922c7b5e93ab79cd69af16cf5eb71d815ca315d212a`, 265507 bytes, 28 pages). The
+`6db9ec08d65d130dfd906e170da75fac9d6af7c90336a25462acb553d0823966`, 397040 bytes, 32 pages). The
 log has no overfull box, no underfull box, no undefined reference and no warning; see
 [`BUILD.md`](BUILD.md).
 
@@ -162,7 +161,7 @@ log has no overfull box, no underfull box, no undefined reference and no warning
 `MANIFEST.sha256` and `replay/SHA256SUMS`, installs the pinned NumPy, SciPy and mpmath, and runs
 `run_all.py`, that is the certificates, the in-script mutants, the positivity-boundary probe and the
 independent mutation audit. The `paper` job builds the manuscript with the epoch above, requires zero overfull
-boxes, zero undefined references and zero warnings, requires exactly 28 pages, and requires both
+boxes, zero undefined references and zero warnings, requires exactly 32 pages, and requires both
 DOIs in the built PDF.
 
 ## Byte custody
