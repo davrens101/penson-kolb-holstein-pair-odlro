@@ -1,10 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24433375>
-
 # Positive-temperature pair long-range order in the three-dimensional pi-flux Penson-Kolb-Hubbard-Holstein model with unbounded phonons
+
+Check interval certificates for pair long-range order in the specified three-dimensional flux model with unbounded phonons.
+
+**Preprint, sole author: Davis Rens.**
+
+Quick check (see dependencies below): `(cd replay && python -B run_all.py)`.
+
 Research record: [Positive-temperature pair long-range order in the three-dimensional π-flux Penson-Kolb-Hubbard-Holstein model with unbounded phonons](https://doi.org/10.5281/zenodo.24433375).
 
 Davis Rens, SuperMatics (acquired 2026), [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
@@ -197,3 +198,7 @@ direction and review. Numerical enclosures used mpmath interval arithmetic, and 
 checks used NumPy and SciPy. The analytic statements are presented with complete arguments, but no
 hand verification of every algebraic step was performed. Two independent AI reviews of the
 repaired draft returned PASS on the released bytes. This preprint has not been peer reviewed.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
+
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
